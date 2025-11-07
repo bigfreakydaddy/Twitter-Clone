@@ -1,16 +1,14 @@
+import { v4 as uuidv4 } from "https://jspm.dev/uuid";
 import { tweetsData } from "./data.js";
 
-// store boolean to check if there is a connection
-const storedUserData = localStorage.getItem("userStorage");
+let storedUserData = localStorage.getItem("userStorage");
 
 if (!storedUserData) {
   localStorage.setItem("userStorage", JSON.stringify(tweetsData));
-  render();
+  storedUserData = localStorage.getItem("userStorage");
 }
 const userData = JSON.parse(storedUserData);
 
-// let userLocalgetStorage = localStorage.getItem("userStorage")
-import { v4 as uuidv4 } from "https://jspm.dev/uuid";
 
 document.addEventListener("click", function (e) {
   if (e.target.dataset.like) {
