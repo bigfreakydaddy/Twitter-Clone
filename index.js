@@ -5,6 +5,7 @@ const storedUserData = localStorage.getItem("userStorage");
 
 if (!storedUserData) {
   localStorage.setItem("userStorage", JSON.stringify(tweetsData));
+  render();
 }
 const userData = JSON.parse(storedUserData);
 
